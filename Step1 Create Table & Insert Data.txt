@@ -1,0 +1,16 @@
+CREATE TABLE STUDENT_MARKS (
+    Stud_ID NUMBER PRIMARY KEY,
+    Stud_Name VARCHAR2(50),
+    M1 NUMBER,
+    M2 NUMBER,
+    M3 NUMBER,
+    M4 NUMBER,
+    M5 NUMBER,
+    Total NUMBER,
+    Percentage NUMBER(5,2),
+    Grade VARCHAR2(5)
+);
+
+INSERT INTO STUDENT_MARKS (Stud_ID, Stud_Name, M1, M2, M3, M4, M5) 
+VALUES (101, 'Aarav', 85, 78, 90, 88, 82);
+COMMIT;

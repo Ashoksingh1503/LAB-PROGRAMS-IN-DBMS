@@ -1,0 +1,12 @@
+SET SERVEROUTPUT ON;
+
+DECLARE
+    p NUMBER := &loan_amount;
+    r NUMBER := &annual_rate;
+    t NUMBER := &years;
+    si NUMBER;
+BEGIN
+    si := (p * r * t) / 100;
+    DBMS_OUTPUT.PUT_LINE('Simple Interest = ' || si);
+END;
+/

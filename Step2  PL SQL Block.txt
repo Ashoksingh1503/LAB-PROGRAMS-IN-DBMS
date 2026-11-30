@@ -1,0 +1,36 @@
+SET SERVEROUTPUT ON;
+
+DECLARE
+    v_id STUDENT_MARKS.Stud_ID%TYPE := &enter_stud_id;
+    v_name STUDENT_MARKS.Stud_Name%TYPE;
+    m1 NUMBER; m2 NUMBER; m3 NUMBER; m4 NUMBER; m5 NUMBER;
+    v_total NUMBER;
+    v_per NUMBER(5,2);
+    v_grade VARCHAR2(5);
+BEGIN
+    SELECT Stud_Name, M1, M2, M3, M4, M5 
+    INTO v_name, m1, m2, m3, m4, m5
+    FROM STUDENT_MARKS 
+    WHERE Stud_ID = v_id;
+
+    v_total := m1 + m2 + m3 + m4 + m5;
+    v_per := v_total / 5;
+
+    IF v_per >= 80 THEN
+        v_grade := 'A';
+    ELSIF v_per >= 60 THEN
+        v_grade := 'B';
+    ELSIF v_per >= 40 THEN
+        v_grade := 'C';
+    ELSE
+        v_grade := 'Fail';
+    END IF;
+
+    UPDATE STUDENT_MARKS 
+    SET Total = v_total, Percentage = v_per, Grade = v_grade 
+    WHERE Stud_ID = v_id;
+
+    DBMS_OUTPUT.PUT_LINE('Name: ' || v_name || ' | Total: ' || v_total || 
+                         ' | Percentage: ' || v_per || '% | Grade: ' || v_grade);
+END;
+/
