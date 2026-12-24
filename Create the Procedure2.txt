@@ -1,0 +1,14 @@
+CREATE OR REPLACE PROCEDURE SEARCH_STAFF (
+    p_sid  IN  STAFF.SID%TYPE,
+    p_name OUT STAFF.SName%TYPE
+) IS
+BEGIN
+    SELECT SName INTO p_name 
+    FROM STAFF 
+    WHERE SID = p_sid;
+EXCEPTION
+    WHEN NO_DATA_FOUND THEN
+        p_name := NULL;
+        DBMS_OUTPUT.PUT_LINE('Error: Staff ID ' || p_sid || ' not found.');
+END;
+/

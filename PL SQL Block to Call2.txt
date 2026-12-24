@@ -1,0 +1,13 @@
+SET SERVEROUTPUT ON;
+
+DECLARE
+    v_id   STAFF.SID%TYPE := &enter_sid;
+    v_name STAFF.SName%TYPE;
+BEGIN
+    SEARCH_STAFF(v_id, v_name);
+    
+    IF v_name IS NOT NULL THEN
+        DBMS_OUTPUT.PUT_LINE('Staff Found! Name: ' || v_name);
+    END IF;
+END;
+/
