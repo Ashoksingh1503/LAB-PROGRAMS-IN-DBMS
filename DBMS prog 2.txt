@@ -1,0 +1,15 @@
+SET SERVEROUTPUT ON;
+
+DECLARE
+    CURSOR c_top_staff IS
+        SELECT SName, BasicPay 
+        FROM (SELECT SName, BasicPay FROM STAFF ORDER BY BasicPay DESC)
+        WHERE ROWNUM <= 3;
+BEGIN
+    DBMS_OUTPUT.PUT_LINE('--- Top 3 Highest Paid Staff ---');
+    
+    FOR rec IN c_top_staff LOOP
+        DBMS_OUTPUT.PUT_LINE('Name: ' || rec.SName || ' | Basic Pay: Rs. ' || rec.BasicPay);
+    END LOOP;
+END;
+/

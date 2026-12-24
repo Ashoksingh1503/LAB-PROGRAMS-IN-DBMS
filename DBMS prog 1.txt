@@ -1,0 +1,37 @@
+SET SERVEROUTPUT ON;
+
+DECLARE
+    -- Cursor to get unique departments
+    CURSOR c_dept IS 
+        SELECT DISTINCT Dno, Dname FROM STAFF ORDER BY Dno;
+        
+    -- Parameterized cursor to get staff of a specific department
+    CURSOR c_staff (p_dno STAFF.Dno%TYPE) IS
+        SELECT SName, BasicPay FROM STAFF WHERE Dno = p_dno;
+        
+    v_gross NUMBER;
+    v_total_gross NUMBER;
+BEGIN
+    FOR dept_rec IN c_dept LOOP
+        v_total_gross := 0;
+        DBMS_OUTPUT.PUT_LINE('====================================');
+        DBMS_OUTPUT.PUT_LINE('Department: ' || dept_rec.Dno || ' (' || dept_rec.Dname || ')');
+        DBMS_OUTPUT.PUT_LINE('------------------------------------');
+        
+        FOR staff_rec IN c_staff(dept_rec.Dno) LOOP
+            -- Calculate individual gross pay
+            v_gross := staff_rec.BasicPay 
+                       + (0.50 * staff_rec.BasicPay) 
+                       + (0.15 * staff_rec.BasicPay) 
+                       + 500 
+                       - (0.10 * staff_rec.BasicPay);
+                       
+            v_total_gross := v_total_gross + v_gross;
+            
+            DBMS_OUTPUT.PUT_LINE('Staff: ' || staff_rec.SName || ' | Basic Pay: Rs. ' || staff_rec.BasicPay);
+        END LOOP;
+        
+        DBMS_OUTPUT.PUT_LINE('Total Department Gross Pay: Rs. ' || v_total_gross);
+    END LOOP;
+END;
+/

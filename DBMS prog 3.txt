@@ -1,0 +1,17 @@
+SET SERVEROUTPUT ON;
+
+DECLARE
+    v_rows NUMBER;
+BEGIN
+    UPDATE STAFF 
+    SET BasicPay = BasicPay + (BasicPay * 0.10) 
+    WHERE Dno = 10;
+
+    IF SQL%FOUND THEN
+        v_rows := SQL%ROWCOUNT;
+        DBMS_OUTPUT.PUT_LINE(v_rows || ' staff record(s) updated in Department 10.');
+    ELSE
+        DBMS_OUTPUT.PUT_LINE('No staff records found in Department 10.');
+    END IF;
+END;
+/
