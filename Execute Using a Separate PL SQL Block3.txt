@@ -1,0 +1,11 @@
+SET SERVEROUTPUT ON;
+
+DECLARE
+    n   NUMBER := &enter_number;
+    ans NUMBER;
+BEGIN
+    ans := GET_SQUARE(n);
+    DBMS_OUTPUT.PUT_LINE('Square of ' || n || ' is ' || ans);
+END;
+/
+SELECT GET_SQUARE(5) AS Square_Result FROM DUAL;
