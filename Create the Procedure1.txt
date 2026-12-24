@@ -1,0 +1,12 @@
+CREATE OR REPLACE PROCEDURE RAISE_PAY (
+    p_dno IN STAFF.Dno%TYPE,
+    p_pct IN NUMBER
+) IS
+BEGIN
+    UPDATE STAFF 
+    SET BasicPay = BasicPay + (BasicPay * p_pct / 100) 
+    WHERE Dno = p_dno;
+    
+    DBMS_OUTPUT.PUT_LINE(SQL%ROWCOUNT || ' record(s) updated in Dept ' || p_dno);
+END;
+/
